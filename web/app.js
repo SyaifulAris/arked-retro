@@ -1,4 +1,4 @@
-import { KONSOL, teka, iphone, safari } from "./konsol.js";
+import { KONSOL, ASLI, teka, iphone, safari } from "./konsol.js";
 import { senarai, simpan, buang, ambilInfo, baca, tulis } from "./simpan.js";
 const $ = (s) => document.querySelector(s);
 const el = (t, a = {}, ...anak) => { const e = document.createElement(t); for (const k in a) k in e ? (e[k] = a[k]) : e.setAttribute(k, a[k]); e.append(...anak); return e; };
@@ -7,7 +7,7 @@ let katalog = [], milik = [], tapis = "", suka = new Set(baca("suka", []));
 
 /* ---------- Kartrij ---------- */
 function kartrij(g, sendiri) {
-  const a = el("a", { className: "krt", href: "main.html?" + (sendiri ? "f=" : "g=") + encodeURIComponent(g.id) });
+  const a = el("a", { className: "krt", href: (g.sys === "asli" ? "asli.html?" : "main.html?") + (sendiri ? "f=" : "g=") + encodeURIComponent(g.id) });
   a.dataset.sys = g.sys;
   const lab = el("span", { className: "lab" });
   if (g.label) lab.append(el("img", { src: g.label, alt: "", loading: "lazy", width: 320, height: 288 }));
@@ -166,13 +166,13 @@ addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); pasang = e;
 $("#pasang").onclick = async () => { pasang.prompt(); await pasang.userChoice; $("#pasang").hidden = true; };
 if (iphone && !navigator.standalone) { $("#pasang").hidden = false; $("#pasang").onclick = () => { location.hash = "bantuan"; }; }
 
-$("#dlgSys").append(...Object.entries(KONSOL).map(([k, v]) => el("option", { value: k, textContent: v.nama })));
+$("#dlgSys").append(...Object.entries(KONSOL).filter(([k]) => k !== "asli").map(([k, v]) => el("option", { value: k, textContent: v.nama })));
 $("#cari").oninput = lukis;
 $("#jenis").onchange = lukis;
 tab();
 if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
 (async () => {
-  try { katalog = await (await fetch("katalog.json")).json(); } catch { $("#kira").textContent = "Senarai game gagal dimuat. Semak internet dan muat semula."; return; }
+  try { katalog = [...ASLI, ...await (await fetch("katalog.json")).json()]; } catch { $("#kira").textContent = "Senarai game gagal dimuat. Semak internet dan muat semula."; return; }
   $("#jenis").append(...[...new Set(katalog.map((g) => g.jenis))].sort().map((j) => el("option", { value: j, textContent: j })));
   $("#kredit").append(...katalog.map((g) => el("li", {}, el("a", { href: g.repo, target: "_blank", rel: "noopener", textContent: g.nama }), ` · ${g.pembangun} · ${g.lesen}`)));
   lukisCip(); lukis(); await muatMilik();
