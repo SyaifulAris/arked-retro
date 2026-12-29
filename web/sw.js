@@ -41,7 +41,8 @@ self.addEventListener("fetch", (e) => {
     }
     const c = await caches.open(RINGAN);
     try {
-      const r = await fetch(e.request);
+      // Semak versi terkini; jangan guna salinan lama browser
+      const r = await fetch(e.request.url, { method: e.request.method, cache: "no-cache" });
       if (r.status === 200 && !kepala) e.waitUntil(c.put(kunci, r.clone()).catch(() => {}));
       return bungkus(r, kepala);
     } catch (err) {
