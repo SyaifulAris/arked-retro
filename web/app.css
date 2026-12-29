@@ -1,0 +1,67 @@
+@font-face{font-family:Pixelify;src:url(fon/pixelify.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--badan:#C6CAD2;--panel:#DDE0E6;--dakwat:#1C2140;--lembut:#4A5070;--garis:#9FA5B3;--biru:#2B3A8C;--merah:#A3164F;--atas:#fff;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--badan:#1B1D26;--panel:#282B38;--dakwat:#E8EAF2;--lembut:#A9AFC4;--garis:#454A5E;--biru:#32429C;--merah:#C2286A;color-scheme:dark}}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--badan);color:var(--dakwat);font:16px/1.5 system-ui,sans-serif;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+h1,h2,h3{font-family:Pixelify,system-ui,sans-serif;line-height:1.15;font-weight:600}
+h2{font-size:1.4rem;margin:28px 0 10px}h3{font-size:1.12rem;margin:24px 0 8px}
+section>h2:first-child,#sambung h2{margin-top:4px}
+.kepala{background:var(--biru);color:#fff;padding:calc(14px + env(safe-area-inset-top)) 16px 14px;display:flex;align-items:center;gap:14px;border-bottom:5px solid var(--merah)}
+.kepala h1{margin:0;font-size:1.75rem;flex:1}
+.kepala button{background:#fff;color:#2B3A8C;border:0;border-radius:6px;padding:10px 14px;font:600 .9rem system-ui;min-height:44px}
+main{max-width:1180px;margin:auto;padding:18px 16px}
+section:not(#s-rak)>p,section>ul{max-width:62ch}
+.tab{position:fixed;z-index:5;inset:auto 0 0;display:flex;background:var(--panel);border-top:2px solid var(--garis);padding-bottom:env(safe-area-inset-bottom)}
+.tab a{flex:1;text-align:center;padding:17px 4px;color:var(--lembut);text-decoration:none;font-weight:600;font-size:.92rem}
+.tab a[aria-current]{color:#fff;background:var(--merah)}
+@media(min-width:800px){.tab{position:static;border:0;border-bottom:2px solid var(--garis);justify-content:center}.tab a{flex:0 0 140px;padding:12px}body{padding-bottom:30px}}
+.cari{display:flex;gap:8px}
+input[type=search],select{font:inherit;color:inherit;background:var(--panel);border:2px solid var(--garis);border-radius:6px;padding:9px 10px;min-height:46px;min-width:0}
+input[type=search]{flex:1}.cari select{max-width:45%}
+.cip,.baris{display:flex;gap:8px;overflow-x:auto;margin:12px -16px 0;padding:2px 16px 8px;scrollbar-width:none}
+.cip button{flex:none;font:600 .88rem system-ui;color:inherit;background:none;border:2px solid var(--garis);border-radius:6px;padding:0 13px;min-height:44px}
+.cip button[aria-pressed=true]{background:var(--biru);border-color:var(--biru);color:#fff}
+.baris{gap:12px;margin-bottom:14px}.baris .kotak{flex:0 0 132px}
+.kecil{font-size:.88rem;color:var(--lembut);margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px;align-items:stretch}
+.kotak{position:relative;display:flex}
+.krt{--p:#A9AEB9;--t:#1C2140;flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);color:var(--t);text-decoration:none;padding:0 9px 10px;border-radius:7px 7px 4px 4px;clip-path:polygon(0 0,calc(100% - 12px) 0,calc(100% - 12px) 12px,100% 12px,100% 100%,0 100%);transition:transform .12s}
+.krt[data-sys=gbc]{--p:#17707A;--t:#fff}.krt[data-sys=gba]{--p:#4B3F9E;--t:#fff}.krt[data-sys=nes]{--p:#E4E1DA}.krt[data-sys=snes]{--p:#8D86B5}.krt[data-sys^=sega]{--p:#23252E;--t:#fff}.krt[data-sys=atari2600]{--p:#4C3325;--t:#fff}.krt[data-sys=n64]{--p:#4D5A54;--t:#fff}.krt[data-sys=psx]{--p:#BFC3CB}.krt[data-sys=psp]{--p:#14151B;--t:#fff}
+.gerigi{height:12px;margin:7px 30px 7px 2px;background:repeating-linear-gradient(var(--t) 0 2px,transparent 2px 5px);opacity:.28}
+.lab{display:block;aspect-ratio:10/9;border-radius:3px;overflow:hidden;background:#12141C}
+.lab img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
+.tanpa{display:grid;place-items:center;height:100%;padding:8px;color:#fff;text-align:center;font:600 1rem/1.15 Pixelify,system-ui;overflow-wrap:anywhere}
+.krt b{margin-top:8px;font-size:.93rem;line-height:1.25;overflow-wrap:anywhere}
+.krt small{font-size:.78rem;margin-top:2px;opacity:.85}
+.krt:active{transform:translateY(3px)}
+@media(hover:hover){.krt:hover{transform:translateY(-3px)}}
+.ikn{position:absolute;right:0;bottom:0;width:44px;height:44px;border:0;background:none;color:#fff;font-size:1.35rem;line-height:1}
+.krt[data-sys=gb]+.ikn,.krt[data-sys=nes]+.ikn,.krt[data-sys=psx]+.ikn,.krt[data-sys=snes]+.ikn{color:#1C2140}
+.kotak:has(.ikn) small{padding-right:30px}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--merah);color:#fff;border:0;border-radius:6px;padding:11px 18px;font:600 1rem system-ui;min-height:46px;cursor:pointer}
+.btn.dua{background:none;color:inherit;border:2px solid var(--garis)}
+.btn:disabled{opacity:.6}
+#milik{margin:8px 0 28px}
+a{color:inherit}
+:focus-visible,input:focus-visible+*,.btn:has(+input:focus-visible){outline:3px solid var(--merah);outline-offset:2px}
+.krt:focus-visible{outline-offset:-4px;outline-color:#fff}
+.skrol{overflow-x:auto}
+table{border-collapse:collapse;width:100%;max-width:860px;font-size:.92rem}
+th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--garis);vertical-align:top}
+tbody th{min-width:130px}thead th{color:var(--lembut);font-size:.82rem}
+.x{font-weight:700}
+li{margin:6px 0}details summary{cursor:pointer;padding:10px 0;font-weight:600}
+#kredit{font-size:.88rem;padding-left:18px}
+dialog{border:0;border-radius:8px;background:var(--panel);color:inherit;width:min(92vw,400px);padding:20px}
+dialog::backdrop{background:#0009}dialog h2{margin:0 0 6px}dialog p{overflow-wrap:anywhere}dialog select{width:100%;margin:6px 0 18px}
+.dua-btn{display:flex;gap:10px;justify-content:flex-end}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(prefers-reduced-motion:reduce){.krt{transition:none}}
+/* Halaman main */
+body.main{background:#12141C;color:#fff;height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);overflow:hidden}
+.bar{display:flex;align-items:center;gap:14px;padding:0 14px;min-height:46px}
+.bar a{padding:10px 8px 10px 0;text-decoration:none;font-weight:600}.bar b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500}
+#skrin{flex:1;min-height:0;position:relative}#game{width:100%;height:100%}
+#mesej{max-width:36ch;margin:20vh auto;padding:0 20px;text-align:center;font-size:1.1rem}
+@media(orientation:landscape) and (max-height:480px){.bar{min-height:34px}.bar a{padding:4px 8px 4px 0}}

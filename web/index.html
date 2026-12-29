@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#2B3A8C">
+<meta name="description" content="Main game konsol klasik pada Android, Windows dan iPhone">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Arked Retro">
+<title>Arked Retro</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="ikon/192.png">
+<link rel="apple-touch-icon" href="ikon/180.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header class="kepala"><h1>Arked Retro</h1><button id="pasang" hidden>Pasang app</button></header>
+<nav class="tab" aria-label="Bahagian">
+<a href="#rak">Rak</a><a href="#fail">Fail saya</a><a href="#konsol">Konsol</a><a href="#bantuan">Bantuan</a>
+</nav>
+<main>
+<section id="s-rak">
+  <div id="sambung" hidden><h2>Sambung main</h2><div class="baris" id="baru"></div></div>
+  <div class="cari"><label class="sr" for="cari">Cari game</label><input id="cari" type="search" placeholder="Cari game" autocomplete="off">
+  <label class="sr" for="jenis">Jenis</label><select id="jenis"><option value="">Semua jenis</option></select></div>
+  <div class="cip" id="cip" role="group" aria-label="Konsol"></div>
+  <p id="kira" class="kecil" aria-live="polite"></p>
+  <div class="grid" id="grid"></div>
+</section>
+<section id="s-fail" hidden>
+  <h2>Fail game anda</h2>
+  <p>Tambah fail game milik anda sendiri. Fail disimpan pada peranti ini sahaja dan tidak dimuat naik ke mana-mana.</p>
+  <label class="btn" for="pilih">Tambah fail game</label><input id="pilih" class="sr" type="file" multiple>
+  <p id="status" class="kecil" role="status"></p>
+  <div class="grid" id="milik"></div>
+  <h3>BIOS PlayStation 1 (pilihan)</h3>
+  <p>Kebanyakan game PS1 berjalan tanpa BIOS. Tambah BIOS dari konsol anda jika sesuatu game gagal bermula.</p>
+  <label class="btn dua" for="bios">Pilih fail BIOS</label><input id="bios" class="sr" type="file">
+  <p id="biosAda" class="kecil"></p>
+</section>
+<section id="s-konsol" hidden></section>
+<section id="s-bantuan" hidden></section>
+</main>
+<dialog id="dlg"><form method="dialog"><h2>Konsol apa?</h2><p id="dlgNama"></p>
+<label for="dlgSys">Pilih konsol untuk fail ini</label><select id="dlgSys"></select>
+<div class="dua-btn"><button value="batal" class="btn dua">Batal</button><button value="ok" class="btn">Tambah</button></div></form></dialog>
+<script type="module" src="app.js"></script>
+</body>
+</html>
