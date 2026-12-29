@@ -1,7 +1,7 @@
 // Cache luar talian + pengepala COOP/COEP (diperlukan oleh teras PSP di GitHub Pages).
 const RINGAN = "arked-ringan-__VERSI__";
 const BERAT = "arked-berat-__BERAT__";
-const ASAS = ["./", "index.html", "main.html", "app.css", "app.js", "main.js", "simpan.js", "konsol.js", "katalog.json", "manifest.webmanifest", "ikon/192.png", "fon/pixelify.woff2"];
+const ASAS = ["./", "index.html", "main.html", "app.css", "app.js", "main.js", "simpan.js", "konsol.js", "katalog.json", "asli.html", "asli/asli.css", "asli/teras.js", "asli/kancil.js", "asli/silat.js", "asli/lumba.js", "asli/kancil.svg", "asli/silat.svg", "asli/lumba.svg", "manifest.webmanifest", "ikon/192.png", "fon/pixelify.woff2"];
 const beratkah = (p) => /\/(enjin|game|label)\//.test(p);
 
 self.addEventListener("install", (e) => {
