@@ -1,5 +1,6 @@
 // Konsol yang boleh dimainkan terus dalam browser. "teras" = nama sistem EmulatorJS.
 export const KONSOL = {
+  asli: { nama: "Asli Arked Retro", ext: [] },
   gb: { nama: "Game Boy", teras: "gb", ext: ["gb"] },
   gbc: { nama: "Game Boy Color", teras: "gb", ext: ["gbc"] },
   gba: { nama: "Game Boy Advance", teras: "gba", ext: ["gba"] },
@@ -13,6 +14,8 @@ export const KONSOL = {
   psx: { nama: "PlayStation 1", teras: "psx", ext: ["chd", "pbp", "cue", "img", "m3u"] },
   psp: { nama: "PSP", teras: "psp", ext: ["iso", "cso"] },
 };
+const asli = (id, nama, jenis) => ({ id, nama, jenis, sys: "asli", pembangun: "Arked Retro", lesen: "GPL-3.0", repo: "https://github.com/SyaifulAris/arked-retro", label: `asli/${id}.svg` });
+export const ASLI = [asli("kancil", "Lari Kancil", "Lompat & lari"), asli("silat", "Gelanggang Silat", "Lawan"), asli("lumba", "Lumba Lebuh Raya", "Lumba")];
 export const iphone = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
 export const safari = iphone || /^((?!chrome|android).)*safari/i.test(navigator.userAgent);
 

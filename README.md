@@ -12,6 +12,7 @@ Main game konsol klasik dalam browser pada Android, Windows dan iPhone.
 
 ## Kandungan
 
+- 3 game asli: Lari Kancil (lompat dan lari), Gelanggang Silat (lawan) dan Lumba Lebuh Raya (lumba kereta 3D)
 - 77 game homebrew berlesen terbuka untuk Game Boy, Game Boy Color, Game Boy Advance dan NES
 - Buka fail game milik sendiri: Game Boy, NES, SNES, Mega Drive, Master System, Game Gear, Atari 2600, Nintendo 64, PlayStation 1 dan PSP
 - Fail anda kekal dalam peranti dan tidak dimuat naik
