@@ -27,7 +27,7 @@ input[type=search]{flex:1}.cari select{max-width:45%}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px;align-items:stretch}
 .kotak{position:relative;display:flex}
 .krt{--p:#A9AEB9;--t:#1C2140;flex:1;min-width:0;display:flex;flex-direction:column;background:var(--p);color:var(--t);text-decoration:none;padding:0 9px 10px;border-radius:7px 7px 4px 4px;clip-path:polygon(0 0,calc(100% - 12px) 0,calc(100% - 12px) 12px,100% 12px,100% 100%,0 100%);transition:transform .12s}
-.krt[data-sys=gbc]{--p:#17707A;--t:#fff}.krt[data-sys=gba]{--p:#4B3F9E;--t:#fff}.krt[data-sys=nes]{--p:#E4E1DA}.krt[data-sys=snes]{--p:#8D86B5}.krt[data-sys^=sega]{--p:#23252E;--t:#fff}.krt[data-sys=atari2600]{--p:#4C3325;--t:#fff}.krt[data-sys=n64]{--p:#4D5A54;--t:#fff}.krt[data-sys=psx]{--p:#BFC3CB}.krt[data-sys=psp]{--p:#14151B;--t:#fff}
+.krt[data-sys=asli]{--p:#A3164F;--t:#fff}.krt[data-sys=gbc]{--p:#17707A;--t:#fff}.krt[data-sys=gba]{--p:#4B3F9E;--t:#fff}.krt[data-sys=nes]{--p:#E4E1DA}.krt[data-sys=snes]{--p:#8D86B5}.krt[data-sys^=sega]{--p:#23252E;--t:#fff}.krt[data-sys=atari2600]{--p:#4C3325;--t:#fff}.krt[data-sys=n64]{--p:#4D5A54;--t:#fff}.krt[data-sys=psx]{--p:#BFC3CB}.krt[data-sys=psp]{--p:#14151B;--t:#fff}
 .gerigi{height:12px;margin:7px 30px 7px 2px;background:repeating-linear-gradient(var(--t) 0 2px,transparent 2px 5px);opacity:.28}
 .lab{display:block;aspect-ratio:10/9;border-radius:3px;overflow:hidden;background:#12141C}
 .lab img{width:100%;height:100%;object-fit:cover;display:block;image-rendering:pixelated}
