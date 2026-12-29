@@ -5,6 +5,10 @@ const q = new URLSearchParams(location.search);
 
 function mesej(t) { $("#game").hidden = true; const m = $("#mesej"); m.hidden = false; m.textContent = t; }
 
+let tutup = false;
+addEventListener("beforeunload", () => { tutup = true; });
+function adaWebGL() { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); }
+
 async function sediaSW() {
   if (!("serviceWorker" in navigator)) return;
   await navigator.serviceWorker.register("sw.js").catch(() => {});
@@ -45,7 +49,12 @@ async function mula() {
     EJS_language: "ms-MY", EJS_color: "#A3164F", EJS_backgroundColor: "#12141C", EJS_startButtonName: "Mula main",
     EJS_backgroundImage: g.label ? new URL(g.label, location.href).href : undefined, EJS_backgroundBlur: true,
     EJS_Buttons: { netplay: false, cacheManager: false }, EJS_defaultOptions: { "save-state-location": "browser" },
-    EJS_ready: () => window.EJS_emulator.on("exit", () => { location.href = "./"; }),
+    EJS_ready: () => window.EJS_emulator.on("exit", () => {
+      // "exit" juga dihantar apabila halaman dimuat semula atau game gagal bermula
+      if (tutup) return;
+      if (window.EJS_emulator.started) location.href = "./";
+      else mesej(adaWebGL() ? "Game gagal bermula. Muat semula halaman ini, atau semak fail game anda." : "Browser ini tidak menyokong grafik WebGL. Buka dalam Chrome, Edge atau Safari terkini.");
+    }),
   });
   const s = document.createElement("script");
   s.src = "enjin/loader.js";
