@@ -1,19 +1,20 @@
 {
  "gbdev/database": {
   "Arked": "airaki grub-glide mateusdigital_el-jamon-volador snake",
-  "Lompat & lari": "a-slime-travel carazu dashy-no-witch deved_potion-panic postie rebound rex-run-v1-0 rex-runner-gb squishy-the-turtle sushi-nights tobutobugirl tobutobugirldeluxe tuff unstoppable-knight",
+  "Lompat & lari": "a-slime-travel carazu dashy-no-witch deved_potion-panic jp plutos-corner postie rebound rex-run-v1-0 rex-runner-gb squishy-the-turtle sushi-nights tobutobugirl tobutobugirldeluxe tuff unstoppable-knight",
   "Lumba": "pocket-dragster renegade-rush trabant",
-  "Pengembaraan": "aevilia crystal-lake dawn-will-come europa-rescue gbhack labirinth porklike-gb zone-booth_pizza-palace",
+  "Pengembaraan": "aevilia crystal-lake dawn-will-come dorotea europa-rescue gbhack labirinth porklike-gb scorching-light zone-booth_pizza-palace",
   "Strategi & simulasi": "game_boy_of_life gb-corp ucity",
-  "Teka-teki": "2048gb 5-mazes 5-more-mazes airplanz big2small bit_bang brekstascat corrib75 crossconnect domination flooder gbccardgame geometrix gunpey libbet plyr0_qulqy postbot waternet",
-  "Tembak & aksi": "alien-invasion deep-scan dusky-dungeon el-dueloroso escape-obliterizer-dx madpews-battlegrounds maxpirate maxpirateeb plantboy shock-lobster wyrmhole"
+  "Teka-teki": "2048gb 5-mazes 5-mazes-master-levels 5-more-mazes airplanz big2small bit_bang brekstascat corrib75 crossconnect domination flooder gb-wordyl gbccardgame geometrix gunpey libbet plyr0_qulqy postbot waternet",
+  "Tembak & aksi": "alien-invasion deep-scan dusky-dungeon el-dueloroso escape-obliterizer-dx madpews-battlegrounds maxpirate maxpirateeb plantboy shock-lobster ur4guys wyrmhole"
  },
  "nesdev-org/homebrew-db": {
   "Lumba": "cybercoaster",
   "Pengembaraan": "annalog",
   "Strategi & simulasi": "rhde",
   "Teka-teki": "croom",
-  "Tembak & aksi": "thwaite"
+  "Tembak & aksi": "thwaite",
+  "Lompat & lari": "novathesquirrel"
  },
  "gbadev-org/games": {
   "Lompat & lari": "the-hat-chooses-the-wizard the-purple-night",
