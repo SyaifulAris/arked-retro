@@ -22,6 +22,16 @@ export async function status() {
 }
 export const bolehOffline = (ada, g) => g.sys === "asli" || ada.has(mutlak(g.fail));
 
+/** Pastikan fail benar-benar tersimpan; service worker menulis di latar dan boleh gagal senyap. */
+async function sahkan(url, r, isi) {
+  for (let i = 0; i < 4; i++) {
+    if (await caches.match(url, { ignoreVary: true })) return;
+    await new Promise((ya) => setTimeout(ya, 250));
+  }
+  const nama = (await caches.keys()).filter((k) => k.startsWith("arked-berat-")).pop();
+  await (await caches.open(nama)).put(url, new Response(isi, { headers: { "Content-Type": r.headers.get("Content-Type") || "application/octet-stream" } }));
+}
+
 /** Muat turun semua yang belum ada. lapor(selesai, jumlah) dalam bait. Pulangkan bilangan gagal. */
 export async function simpanSemua(lapor, isyarat) {
   await navigator.storage?.persist?.();
@@ -33,11 +43,10 @@ export async function simpanSemua(lapor, isyarat) {
   const kerja = async () => {
     while (giliran.length && !isyarat.aborted) {
       const [p, n] = giliran.shift();
-      try { const r = await fetch(p, { signal: isyarat }); if (!r.ok) throw 0; await r.arrayBuffer(); siap += n; } catch { gagal++; }
+      try { const r = await fetch(p, { signal: isyarat }); if (!r.ok) throw 0; const isi = await r.arrayBuffer(); await sahkan(mutlak(p), r, isi); siap += n; } catch { gagal++; }
       lapor(siap, bakiSaiz);
     }
   };
   await Promise.all([1, 2, 3, 4].map(kerja));
-  await new Promise((ya) => setTimeout(ya, 400)); // beri masa service worker menulis
   return gagal;
 }
