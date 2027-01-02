@@ -21,6 +21,7 @@
 <main>
 <section id="s-rak">
   <div id="sambung" hidden><h2>Sambung main</h2><div class="baris" id="baru"></div></div>
+  <div id="offline" class="luar" hidden><div><b id="offTajuk"></b><p id="offTeks" role="status"></p><progress id="offBar" max="1" value="0" hidden></progress></div><button class="btn" id="offBtn"></button></div>
   <div class="cari"><label class="sr" for="cari">Cari game</label><input id="cari" type="search" placeholder="Cari game" autocomplete="off">
   <label class="sr" for="jenis">Jenis</label><select id="jenis"><option value="">Semua jenis</option></select></div>
   <div class="cip" id="cip" role="group" aria-label="Konsol"></div>
@@ -31,6 +32,7 @@
   <h2>Fail game anda</h2>
   <p>Tambah fail game milik anda sendiri. Fail disimpan pada peranti ini sahaja dan tidak dimuat naik ke mana-mana.</p>
   <label class="btn" for="pilih">Tambah fail game</label><input id="pilih" class="sr" type="file" multiple>
+  <label class="btn dua" for="folder" id="folderLbl">Tambah satu folder</label><input id="folder" class="sr" type="file" webkitdirectory multiple>
   <p id="status" class="kecil" role="status"></p>
   <div class="grid" id="milik"></div>
   <h3>BIOS PlayStation 1 (pilihan)</h3>

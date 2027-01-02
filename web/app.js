@@ -1,9 +1,10 @@
-import { KONSOL, ASLI, teka, iphone, safari } from "./konsol.js";
+import { KONSOL, ASLI, teka, tekaZip, iphone, safari } from "./konsol.js";
 import { senarai, simpan, buang, ambilInfo, baca, tulis } from "./simpan.js";
+import { status, simpanSemua, bolehOffline } from "./offline.js";
 const $ = (s) => document.querySelector(s);
 const el = (t, a = {}, ...anak) => { const e = document.createElement(t); for (const k in a) k in e ? (e[k] = a[k]) : e.setAttribute(k, a[k]); e.append(...anak); return e; };
 const mb = (n) => (n / 1e6 < 1 ? Math.max(1, Math.round(n / 1e3)) + " KB" : n / 1e6 >= 1000 ? (n / 1e9).toFixed(1) + " GB" : (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + " MB");
-let katalog = [], milik = [], tapis = "", suka = new Set(baca("suka", []));
+let simpanan = new Set(), katalog = [], milik = [], tapis = "", suka = new Set(baca("suka", []));
 
 /* ---------- Kartrij ---------- */
 function kartrij(g, sendiri) {
@@ -25,15 +26,15 @@ function kartrij(g, sendiri) {
 
 function lukis() {
   const c = $("#cari").value.trim().toLowerCase(), j = $("#jenis").value;
-  const s = katalog.filter((g) => (!tapis || (tapis === "suka" ? suka.has(g.id) : g.sys === tapis)) && (!j || g.jenis === j) && (g.nama + " " + g.pembangun).toLowerCase().includes(c));
+  const s = katalog.filter((g) => (!tapis || (tapis === "suka" ? suka.has(g.id) : tapis === "ada" ? bolehOffline(simpanan, g) : g.sys === tapis)) && (!j || g.jenis === j) && (g.nama + " " + g.pembangun).toLowerCase().includes(c));
   $("#grid").replaceChildren(...s.map((g) => kartrij(g)));
   $("#kira").textContent = s.length ? s.length + " game percuma" : tapis === "suka" ? "Belum ada kegemaran. Tekan ☆ pada mana-mana game." : "Tiada game sepadan. Cuba carian lain.";
 }
 function lukisCip() {
   const ada = [...new Set(katalog.map((g) => g.sys))];
   const urut = Object.keys(KONSOL).filter((k) => ada.includes(k));
-  $("#cip").replaceChildren(...[["", "Semua"], ["suka", "★ Kegemaran"], ...urut.map((k) => [k, KONSOL[k].nama])].map(([k, n]) =>
-    el("button", { textContent: n, ariaPressed: String(tapis === k), onclick: () => { tapis = k; lukisCip(); lukis(); } })));
+  $("#cip").replaceChildren(...[["", "Semua"], ["suka", "★ Kegemaran"], ["ada", "✓ Tersimpan"], ...urut.map((k) => [k, KONSOL[k].nama])].map(([k, n]) =>
+    el("button", { textContent: n, ariaPressed: String(tapis === k), onclick: () => { tapis = k; lukisCip(); lukis(); if (k === "ada") lukisOffline(); } })));
 }
 function lukisBaru() {
   const b = baca("baru", []).map((x) => { const [t, id] = [x[0], x.slice(2)]; const g = (t === "g" ? katalog : milik).find((y) => y.id === id); return g && kartrij(g, t === "f"); }).filter(Boolean);
@@ -60,15 +61,20 @@ function tanya(f, sys) {
     d.showModal();
   });
 }
-$("#pilih").onchange = async (e) => {
-  const fail = [...e.target.files];
+$("#pilih").onchange = (e) => tambahFail(e, false);
+$("#folder").onchange = (e) => tambahFail(e, true);
+if (iphone) $("#folderLbl").hidden = true; // iOS tidak menyokong pilihan folder
+async function tambahFail(e, folder) {
+  let fail = [...e.target.files];
+  if (folder) fail = fail.filter((f) => /\.(zip|7z|bin|iso|img)$/i.test(f.name) || teka(f.name, f.size));
   const st = $("#status");
-  let siap = 0;
+  let siap = 0, ulang = 0;
   try {
     if (fail.length) await navigator.storage?.persist?.();
     for (const f of fail) {
       const x = f.name.split(".").pop().toLowerCase();
-      const pasti = !["bin", "zip", "7z", "iso", "img", "cue"].includes(x) && teka(f.name, f.size);
+      const pasti = x === "zip" ? await tekaZip(f) : !["bin", "7z", "iso", "img", "cue"].includes(x) && teka(f.name, f.size);
+      if (milik.some((m) => m.fail === f.name && m.saiz === f.size)) { ulang++; continue; }
       const sys = pasti || await tanya(f, teka(f.name, f.size));
       if (!sys) continue;
       if (x === "cue") { st.textContent = "Fail .cue sahaja tidak cukup. Zip-kan fail .cue bersama semua fail .bin, kemudian tambah zip itu."; continue; }
@@ -78,12 +84,14 @@ $("#pilih").onchange = async (e) => {
       if (sys === "psp" && safari) st.textContent = "Disimpan, tetapi game PSP tidak boleh dimainkan pada iPhone atau Safari.";
       else st.textContent = siap + " fail ditambah.";
     }
+    if (ulang) st.textContent = siap + " fail ditambah, " + ulang + " sudah ada.";
+    if (folder && !fail.length) st.textContent = "Tiada fail game dijumpai dalam folder itu.";
   } catch (err) {
     st.textContent = "Fail tidak dapat disimpan. Ruang storan mungkin penuh: buang game lain dan cuba lagi.";
   }
   e.target.value = "";
   muatMilik();
-};
+}
 $("#bios").onchange = async (e) => {
   const f = e.target.files[0];
   if (f) await simpan({ id: "bios-psx", fail: f.name }, f).catch(() => { $("#biosAda").textContent = "BIOS tidak dapat disimpan."; });
@@ -131,27 +139,46 @@ $("#s-bantuan").innerHTML = `
 <h2>Simpan kemajuan</h2>
 <p>Guna <b>Simpan keadaan</b> dalam menu game untuk menyimpan tempat anda berhenti. Simpanan kekal dalam browser peranti ini. Mengosongkan data browser akan memadamnya bersama fail game anda.</p>
 <h2>Main tanpa internet</h2>
-<p>Game yang pernah dibuka boleh dimainkan semula tanpa internet. Untuk menyimpan semua game percuma sekali gus:</p>
-<button class="btn" id="semua">Simpan semua</button><p id="semuaSt" class="kecil" role="status"></p>
+<p>Tekan <b>Simpan semua</b> di atas Rak sekali sahaja. Selepas itu semua game, dan fail game anda sendiri, boleh dimainkan tanpa internet.</p>
+<p>Pada iPhone, pasang app ke Home Screen dahulu, kemudian tekan Simpan semua dari dalam app itu. Safari boleh memadam simpanan laman yang lama tidak dibuka.</p>
 <h2>Kredit dan lesen</h2>
 <p>Dikuasakan oleh ${luar("https://emulatorjs.org", "EmulatorJS")} (GPL-3.0). Semua game di rak dibuat oleh pembangun bebas dan dikongsi di bawah lesen terbuka. ${luar("https://github.com/SyaifulAris/arked-retro", "Kod sumber app ini")}.</p>
 <details><summary>Senarai game dan lesen</summary><ul id="kredit"></ul></details>`;
-$("#semua").onclick = async (e) => {
-  const b = e.target, st = $("#semuaSt");
-  b.disabled = true;
-  const E = "enjin/", teras = ["gambatte", "mgba", "fceumm"];
-  const url = [E + "loader.js", E + "emulator.css", E + "version.json", E + "localization/ms-MY.json",
-    ...["emulator", "nipplejs", "shaders", "storage", "gamepad", "GameManager", "socket.io.min", "compression"].map((x) => E + "src/" + x + ".js"),
-    ...["extract7z.js", "extractzip.js", "libunrar.js", "libunrar.wasm"].map((x) => E + "compression/" + x),
-    ...teras.flatMap((t) => [E + `cores/${t}-wasm.data`, E + `cores/${t}-legacy-wasm.data`, E + `cores/reports/${t}.json`]),
-    ...katalog.flatMap((g) => [g.fail, g.label].filter(Boolean))];
-  let n = 0, gagal = 0;
-  await navigator.serviceWorker?.ready;
-  const kerja = async () => { while (url.length) { const u = url.shift(); try { const r = await fetch(u); if (!r.ok) throw 0; await r.arrayBuffer(); } catch { gagal++; } st.textContent = "Disimpan " + ++n + " fail…"; } };
-  await Promise.all([1, 2, 3, 4].map(kerja));
-  st.textContent = gagal ? gagal + " fail gagal. Semak internet dan cuba lagi." : "Siap. Semua game percuma boleh dimainkan tanpa internet.";
-  b.disabled = false;
+
+/* ---------- Main tanpa internet ---------- */
+let henti = null;
+async function lukisOffline() {
+  const k = $("#offline");
+  if (!("serviceWorker" in navigator) || !("caches" in window)) return;
+  let s;
+  try { s = await status(); } catch { return; }
+  simpanan = s.ada;
+  k.hidden = false;
+  const penuh = !s.baki.length;
+  $("#offTajuk").textContent = penuh ? "✓ Sedia dimainkan tanpa internet" : navigator.onLine ? "Main tanpa internet" : "Anda di luar talian";
+  $("#offTeks").textContent = penuh ? "Semua game dan enjin konsol ada dalam peranti ini." : navigator.onLine ? "Simpan semua game dan enjin konsol dalam peranti ini. Baki " + mb(s.bakiSaiz) + ", sekali sahaja." : "Pilih ✓ Tersimpan untuk lihat game yang boleh dimainkan sekarang.";
+  $("#offBtn").hidden = penuh || !navigator.onLine;
+  $("#offBtn").textContent = "Simpan semua";
+  $("#offBar").hidden = true;
+  if (tapis === "ada") lukis();
+}
+$("#offBtn").onclick = async () => {
+  if (henti) return henti.abort();
+  henti = new AbortController();
+  const bar = $("#offBar");
+  $("#offBtn").textContent = "Berhenti";
+  bar.hidden = false; bar.value = 0;
+  $("#offTeks").textContent = "Memuat turun…";
+  let gagal = 1;
+  try { gagal = await simpanSemua((n, j) => { bar.value = j ? n / j : 1; $("#offTeks").textContent = mb(n) + " daripada " + mb(j); }, henti.signal); } catch {}
+  const batal = henti.signal.aborted;
+  henti = null;
+  await lukisOffline();
+  if (batal) $("#offTeks").textContent = "Dihentikan. Fail yang sudah siap kekal tersimpan.";
+  else if (gagal) $("#offTeks").textContent = "Sebahagian fail gagal disimpan. Semak internet atau ruang storan, kemudian tekan lagi.";
 };
+addEventListener("online", () => henti || lukisOffline());
+addEventListener("offline", () => henti || lukisOffline());
 
 /* ---------- Tab & pasang ---------- */
 function tab() {
@@ -174,6 +201,6 @@ if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catc
 (async () => {
   try { katalog = [...ASLI, ...await (await fetch("katalog.json")).json()]; } catch { $("#kira").textContent = "Senarai game gagal dimuat. Semak internet dan muat semula."; return; }
   $("#jenis").append(...[...new Set(katalog.map((g) => g.jenis))].sort().map((j) => el("option", { value: j, textContent: j })));
-  $("#kredit").append(...katalog.map((g) => el("li", {}, el("a", { href: g.repo, target: "_blank", rel: "noopener", textContent: g.nama }), ` · ${g.pembangun} · ${g.lesen}`)));
-  lukisCip(); lukis(); await muatMilik();
+  $("#kredit").append(...katalog.map((g) => el("li", {}, el("a", { href: g.repo, target: "_blank", rel: "noopener", textContent: g.nama }), ` · ${g.pembangun} · `, g.teks ? el("a", { href: g.teks, target: "_blank", textContent: g.lesen }) : g.lesen)));
+  lukisCip(); lukis(); await muatMilik(); await lukisOffline();
 })();
