@@ -1,0 +1,22 @@
+[
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "dabg.nes", "nama": "Double Action Blaster Guys", "pembangun": "NovaSquirrel", "lesen": "GPL-3.0", "jenis": "Tembak & aksi", "repo": "https://github.com/NovaSquirrel/DABG"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "falling.nes", "nama": "Falling", "pembangun": "Tragicmuffin", "lesen": "MIT", "jenis": "Arked", "repo": "https://github.com/tragicmuffin/falling-nes"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "jetpaco.nes", "nama": "Jet Paco", "pembangun": "Mojon Twins", "lesen": "LGPL-3.0", "jenis": "Lompat & lari"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "lala.nes", "nama": "Lala The Magical", "pembangun": "Mojon Twins", "lesen": "LGPL-3.0", "jenis": "Lompat & lari", "repo": "https://www.mojontwins.com/juegos_mojonos/lala-the-magical-nes/"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "lunarlimit.nes", "nama": "Lunar Limit", "pembangun": "Pubby", "lesen": "MIT", "jenis": "Tembak & aksi", "repo": "https://github.com/Pubby/LunarLimit"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "ralph4.nes", "nama": "Ralph 4", "pembangun": "Pubby", "lesen": "MIT", "jenis": "Teka-teki"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "robotfindskitten.nes", "nama": "robotfindskitten", "pembangun": "Damian Yerrick", "lesen": "Zlib", "jenis": "Teka-teki", "repo": "https://github.com/pinobatch/rfk-nes"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "sgthelmet.nes", "nama": "Sgt. Helmet: Training Day", "pembangun": "Mojon Twins", "lesen": "LGPL-3.0", "jenis": "Tembak & aksi"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "sir-ababol-remastered.nes", "nama": "Sir Ababol", "pembangun": "Mojon Twins", "lesen": "LGPL-3.0", "jenis": "Lompat & lari", "repo": "https://www.mojontwins.com/juegos_mojonos/sir-ababol-remastered-edition-nes/"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "starevil.nes", "nama": "Star Evil", "pembangun": "Pubby", "lesen": "MIT", "jenis": "Tembak & aksi", "repo": "http://forums.nesdev.com/viewtopic.php?f=33&t=16993"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "superuwol.nes", "nama": "Super Uwol", "pembangun": "Mojon Twins", "lesen": "CC-BY-NC-SA-3.0", "jenis": "Lompat & lari", "repo": "https://github.com/mojontwins/SuperUwol_NES"},
+ {"sys": "nes", "sumber": "retrobrews/nes-games", "rom": "yun.nes", "nama": "Yun", "pembangun": "Mojon Twins", "lesen": "LGPL-3.0", "jenis": "Lompat & lari", "repo": "https://www.mojontwins.com/juegos_mojonos/yun-v-5-nes/"},
+ {"sys": "snes", "sumber": "retrobrews/snes-games", "rom": "horizontal-shooter.sfc", "nama": "Horizontal Shooter", "pembangun": "Marcus Rowe", "lesen": "MIT", "jenis": "Tembak & aksi", "repo": "https://github.com/undisbeliever/horizontal-shooter"},
+ {"sys": "segaMD", "sumber": "retrobrews/md-games", "rom": "miniplanets.bin", "nama": "Miniplanets", "pembangun": "Javier Degirolmo", "lesen": "Zlib", "jenis": "Lompat & lari", "repo": "https://github.com/sikthehedgehog/miniplanets"},
+ {"sys": "segaMD", "sumber": "retrobrews/md-games", "rom": "dragonscastle.bin", "nama": "Dragon's Castle", "pembangun": "Javier Degirolmo", "lesen": "Zlib", "jenis": "Lompat & lari", "repo": "https://github.com/sikthehedgehog/dragon"},
+ {"sys": "segaMD", "sumber": "retrobrews/md-games", "rom": "oldtowers.bin", "nama": "Old Towers", "pembangun": "RetroSouls", "lesen": "CC-BY-NC-SA-4.0", "jenis": "Teka-teki", "repo": "https://retrosouls.itch.io/old-towers"},
+ {"sys": "segaMS", "sumber": "retrobrews/sms-games", "rom": "diggerball.sms", "nama": "Digger Ball", "pembangun": "Aypok", "lesen": "GPL-2.0", "jenis": "Arked", "repo": "http://www.aypok.co.uk/digger_ball/"},
+ {"sys": "segaMS", "sumber": "retrobrews/sms-games", "rom": "diggerchan.sms", "nama": "Digger Chan", "pembangun": "Aypok", "lesen": "GPL-2.0", "jenis": "Arked", "repo": "http://www.aypok.co.uk/"},
+ {"sys": "segaMS", "sumber": "retrobrews/sms-games", "rom": "lander1.sms", "nama": "Lander 1", "pembangun": "jmimu", "lesen": "GPL-3.0-or-later", "jenis": "Arked"},
+ {"sys": "segaMS", "sumber": "retrobrews/sms-games", "rom": "lander2.sms", "nama": "Lander 2", "pembangun": "jmimu", "lesen": "GPL-3.0-or-later", "jenis": "Arked", "repo": "https://github.com/jmimu/lander2"}
+]
