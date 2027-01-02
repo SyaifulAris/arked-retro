@@ -175,7 +175,7 @@ $("#offBtn").onclick = async () => {
   henti = null;
   await lukisOffline();
   if (batal) $("#offTeks").textContent = "Dihentikan. Fail yang sudah siap kekal tersimpan.";
-  else if (gagal) $("#offTeks").textContent = "Sebahagian fail gagal disimpan. Semak internet atau ruang storan, kemudian tekan lagi.";
+  else if (gagal) $("#offTeks").textContent = gagal + " fail gagal disimpan; yang lain sudah sedia. Semak internet dan ruang storan, jangan guna mod Private atau Incognito, kemudian tekan lagi.";
 };
 addEventListener("online", () => henti || lukisOffline());
 addEventListener("offline", () => henti || lukisOffline());
