@@ -25,3 +25,16 @@ export function teka(nama, saiz) {
   if (x === "bin") return saiz > 16e6 ? "psx" : "segaMD";
   return "";
 }
+
+/** Kenal pasti konsol daripada nama fail di dalam zip (direktori pusat di hujung fail). */
+export async function tekaZip(f) {
+  const b = new Uint8Array(await f.slice(-262144).arrayBuffer()), d = new DataView(b.buffer);
+  for (let i = 0; i + 46 <= b.length; i++) {
+    if (d.getUint32(i, true) !== 0x02014b50) continue;
+    const n = new TextDecoder().decode(b.subarray(i + 46, i + 46 + d.getUint16(i + 28, true)));
+    if (/\.bin$/i.test(n)) continue; // samar: PS1 atau Mega Drive
+    const k = teka(n, 0);
+    if (k) return k;
+  }
+  return "";
+}
