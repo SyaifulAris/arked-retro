@@ -19,11 +19,16 @@ VERSI = {
     "gbdev/database": "85f81ef3ab6f5a66ccf4ec2c6457b48026363ef0",
     "nesdev-org/homebrew-db": "35b4297bb5c53b40b627529a7211d5d45ed920d8",
     "gbadev-org/games": "5959586dbc2faf0e4e60351bc5761242ebccae2d",
+    "retrobrews/nes-games": "d20061bf9917e8bb8b947d4dba8c59372f5762a0",
+    "retrobrews/snes-games": "2329cb432b4cad13aa6a9d2ad0699c771780b378",
+    "retrobrews/md-games": "69799854cb357a252ff5eda173381feb5e81aac5",
+    "retrobrews/sms-games": "81fb3d1b9d435eb5af930e3ac2bc39de1fdcb730",
 }
 
 
 def ambil(e, fail):
-    laluan = f"{e['sumber']}/{VERSI[e['sumber']]}/entries/{e['folder']}/{fail}"
+    asas = f"{e['sumber']}/{VERSI[e['sumber']]}/"
+    laluan = asas + (f"entries/{e['folder']}/" if "folder" in e else "") + fail
     c = CACHE / urllib.parse.quote(laluan, safe="")
     if not c.exists():
         url = "https://raw.githubusercontent.com/" + urllib.parse.quote(laluan)
@@ -87,25 +92,52 @@ def ikon(px, isi=1.0):
     return im.resize((px, px), Image.NEAREST)
 
 
+def butiran_lain(e):
+    """Game yang lesen terbukanya disertakan oleh pembangun dalam fail .txt di sebelah ROM."""
+    e = dict(e)
+    asas = Path(e["rom"]).stem
+    e["id"], e["skrin"] = asas, asas + ".png"
+    teks = ambil(e, asas + ".txt")
+    try: teks = teks.decode("utf8")
+    except UnicodeDecodeError: teks = teks.decode("cp1252", "replace")
+    e["teks"] = f"lesen/{asas}.txt"
+    (D / e["teks"]).write_text(teks, "utf8")
+    e.setdefault("repo", f"https://github.com/{e['sumber']}")
+    return e
+
+
 def satu(kunci):
-    e = butiran(*kunci)
+    e = butiran_lain(kunci) if isinstance(kunci, dict) else butiran(*kunci)
     rom = ambil(e, e["rom"])
     e["saiz"] = len(rom)
     ext = Path(e["rom"]).suffix.lower()
     (D / "game" / (e["id"] + ext)).write_bytes(rom)
     o = {k: e[k] for k in ("id", "sys", "nama", "pembangun", "lesen", "repo", "jenis", "saiz")}
     o["fail"] = "game/" + e["id"] + ext
+    if e.get("teks"): o["teks"] = e["teks"]
     if e["skrin"]:
         label(ambil(e, e["skrin"]), D / "label" / (e["id"] + ".webp"))
         o["label"] = "label/" + e["id"] + ".webp"
     return o
 
 
+def offline(senarai):
+    """Senarai fail [laluan, saiz] untuk main tanpa internet sepenuhnya."""
+    def s(*corak): return [[str(f.relative_to(D)), f.stat().st_size] for c in corak for f in sorted(D.glob(c)) if f.is_file()]
+    return {
+        "asas": s("enjin/loader.js", "enjin/emulator.css", "enjin/version.json", "enjin/localization/ms-MY.json", "enjin/src/*.js", "enjin/compression/*", "enjin/cores/reports/*.json"),
+        "game": [[e["fail"], e["saiz"]] for e in senarai] + s("label/*.webp"),
+        # Kedua-dua varian (biasa dan legacy): enjin memilih ikut laporan teras dan tetapan pengguna
+        "teras": [x for x in s("enjin/cores/*-wasm.data") if "ppsspp" not in x[0]],
+        "psp": s("enjin/cores/ppsspp*"),
+    }
+
+
 def main():
     CACHE.mkdir(exist_ok=True)
     shutil.rmtree(D, ignore_errors=True)
     shutil.copytree(ROOT / "web", D)
-    for s in ("game", "label", "ikon", "fon"): (D / s).mkdir(exist_ok=True)
+    for s in ("game", "label", "ikon", "fon", "lesen"): (D / s).mkdir(exist_ok=True)
     # Enjin
     shutil.copytree(NM / "@emulatorjs/emulatorjs/data", D / "enjin", ignore=shutil.ignore_patterns("cores"))
     shutil.copy(NM / "@emulatorjs/emulatorjs/LICENSE", D / "enjin/LICENSE")
@@ -123,15 +155,19 @@ def main():
     # Game
     kat = json.loads((ROOT / "katalog.json").read_text("utf8"))
     kunci = [(s, j, f) for s, d in kat.items() for j, t in d.items() for f in t.split()]
+    kunci += json.loads((ROOT / "katalog-lain.json").read_text("utf8"))
     with ThreadPoolExecutor(8) as ex: senarai = sorted(ex.map(satu, kunci), key=lambda e: e["nama"].lower())
     (D / "katalog.json").write_text(json.dumps(senarai, ensure_ascii=False, separators=(",", ":")), "utf8")
+    ids = [e["id"] for e in senarai]
+    assert len(ids) == len(set(ids)), "ID game berulang"
+    (D / "offline.json").write_text(json.dumps(offline(senarai), separators=(",", ":")), "utf8")
     for n in (180, 192, 512): ikon(n).save(D / f"ikon/{n}.png")
     # Versi cache
     h = hashlib.sha256()
     for f in sorted(D.rglob("*")):
         if f.is_file() and f.suffix in (".html", ".js", ".css", ".json", ".webp"): h.update(f.read_bytes())
     sw = D / "sw.js"
-    berat = hashlib.sha256((ROOT / "katalog.json").read_bytes() + (ROOT / "package.json").read_bytes() + repr(VERSI).encode()).hexdigest()[:10]
+    berat = hashlib.sha256((ROOT / "package.json").read_bytes() + repr(VERSI).encode()).hexdigest()[:10]
     sw.write_text(sw.read_text("utf8").replace("__VERSI__", h.hexdigest()[:10]).replace("__BERAT__", berat), "utf8")
     (D / ".nojekyll").touch()
     print(len(senarai), "game;", round(sum(f.stat().st_size for f in D.rglob("*") if f.is_file()) / 1e6, 1), "MB")
